@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 정미년 신년운세 · 내 사주로 보는 한 해 (무료)</title>
+<meta name="description" content="생년월일시로 사주팔자와 오행을 뽑고, 2027년 정미년(붉은 양의 해) 운세 점수와 총운을 무료로 보여 드려요. 입력한 정보는 저장되지 않고 브라우저 안에서만 계산됩니다.">
+<meta property="og:title" content="2027 정미년 신년운세 · 내 운세 점수는?">
+<meta property="og:description" content="생년월일만 넣으면 사주 여덟 글자, 오행, 2027년 운세 점수와 행운의 색. 정보는 저장되지 않아요.">
+<meta property="og:image" content="https://ediiekim86-rgb.github.io/saju/og.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#b3261e">
+<style>
+:root{--bg:#fbf6ee;--card:#fff;--ink:#2b211b;--sub:#7d6e62;--line:#eadfce;--red:#b3261e;--gold:#c8952c}
+@media (prefers-color-scheme:dark){:root{--bg:#161210;--card:#211b17;--ink:#f5ece2;--sub:#b5a594;--line:#3a3028}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.6}
+.wrap{max-width:680px;margin:0 auto;padding:20px 16px 80px}
+h1{font-size:28px;line-height:1.3;margin:16px 0 8px;letter-spacing:-.5px}
+h2{font-size:19px;margin:0 0 10px}
+h3{font-size:16px;margin:18px 0 6px}
+.sub{color:var(--sub);font-size:14px}
+.badge{display:inline-block;background:#f6dcd8;color:var(--red);border-radius:99px;padding:4px 10px;font-size:12px;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0}
+label.f{display:block;font-size:14px;font-weight:700;margin:12px 0 6px}
+select,input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);font-size:16px;background:var(--bg);color:var(--ink)}
+.r3{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px}
+.seg{display:flex;gap:6px}.seg button{flex:1;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;cursor:pointer}
+.seg button.on{border-color:var(--red);color:var(--red);font-weight:700}
+.btn{display:inline-block;border:0;border-radius:12px;padding:14px 18px;font-size:16px;font-weight:700;cursor:pointer;background:var(--red);color:#fff;text-decoration:none;text-align:center}
+.btn.full{width:100%;margin-top:16px}.btn.ghost{background:transparent;color:var(--red);border:1.5px solid var(--red)}.btn.small{padding:8px 12px;font-size:14px}
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.pillars .p{background:var(--bg);border-radius:12px;padding:10px 4px}
+.pillars .h{font-size:12px;color:var(--sub)}
+.pillars .c{font-size:30px;font-weight:800;line-height:1.25}
+.pillars .k{font-size:12px;color:var(--sub)}
+.el-木{color:#2e8b57}.el-火{color:#d1352b}.el-土{color:#b8862b}.el-金{color:#8a8f98}.el-水{color:#2b5fb3}
+.bars .b{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:14px}
+.bars .t{height:12px;border-radius:99px;flex:1;background:var(--line);overflow:hidden}.bars .t i{display:block;height:100%}
+.score{font-size:58px;font-weight:800;color:var(--red);letter-spacing:-2px;line-height:1}
+.chips span{display:inline-block;background:var(--bg);border-radius:99px;padding:5px 11px;margin:3px 4px 0 0;font-size:14px}
+.lock{position:relative;overflow:hidden}
+.lock .blur{filter:blur(6px);user-select:none;pointer-events:none;opacity:.7}
+.lock .over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;background:linear-gradient(180deg,rgba(255,255,255,0),var(--card) 50%)}
+@media (prefers-color-scheme:dark){.lock .over{background:linear-gradient(180deg,rgba(33,27,23,0),var(--card) 50%)}}
+.months{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.months div{background:var(--bg);border-radius:12px;padding:10px;font-size:14px}
+.months b{display:block}
+.stars{color:var(--gold);letter-spacing:1px}
+canvas{max-width:100%;border-radius:14px}
+.hide{display:none}
+.foot{font-size:12px;color:var(--sub);margin-top:30px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2b211b;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:.3s;pointer-events:none}.toast.on{opacity:1}
+.cross{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit}
+</style>
+</head>
+<body>
+<div class="wrap">
+<section id="form">
+  <span class="badge">🐐 2027 정미년 · 붉은 양의 해</span>
+  <h1>내 사주로 보는<br>2027년 신년운세</h1>
+  <p class="sub">생년월일시로 사주 여덟 글자와 오행을 뽑고, 2027년 정미(丁未)년이 나에게 어떤 해인지 점수로 보여 드려요. 입력한 정보는 저장하지 않아요.</p>
+  <div class="card">
+    <label class="f">이름 또는 별명 (카드에만 표시, 선택)</label>
+    <input id="nm" maxlength="10" placeholder="예: 지우">
+    <label class="f">생년월일 (양력)</label>
+    <div class="r3"><select id="yy"></select><select id="mm"></select><select id="dd"></select></div>
+    <label class="f">태어난 시간</label>
+    <select id="hh"><option value="-1">모름</option></select>
+    <label class="f">성별</label>
+    <div class="seg" id="sx"><button data-v="f" class="on">여성</button><button data-v="m">남성</button></div>
+    <button class="btn full" id="go">2027년 운세 보기</button>
+    <p class="sub" style="margin-top:10px">음력 생일만 아시면 포털에서 '음력 양력 변환'으로 양력 날짜를 확인해 주세요.</p>
+  </div>
+  <div class="card"><h2>무료로 볼 수 있는 것</h2>
+    <div class="chips"><span>📜 사주 여덟 글자</span><span>🌳 오행 분포</span><span>🧭 나의 타고난 성향</span><span>🔥 2027 운세 점수</span><span>🎨 행운의 색·숫자</span><span>📸 공유 카드</span></div>
+    <p class="sub" style="margin-top:8px">상세 풀이(유료)에는 재물·연애·일·건강·대인관계 영역별 풀이, 2027년 월별 운세 12개월, 조심할 달과 기회의 달, 한 해 실천 조언이 들어 있어요.</p>
+  </div>
+</section>
+<section id="res" class="hide"></section>
+<p class="foot">명리학의 일반 원리(일간과 세운의 십신 관계, 오행의 균형)를 바탕으로 자동 생성한 재미용 풀이예요. 절기 경계일(입춘 등) 전후 하루 출생은 실제 만세력과 다를 수 있어요. 중요한 결정은 전문가와 상의하세요. 입력 정보는 브라우저 안에서만 계산되고 저장·전송되지 않습니다.</p>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const GUMROAD_PRODUCT_ID="ZvC1c_6jeW6wABrPLgJ0Tw==";
+const GUMROAD_URL="https://ediiekim.gumroad.com/l/saju-2027";
+const PRICE_TEXT="$2.99 (약 4,000원)";
+const TALK_URL="https://ediiekim86-rgb.github.io/talk/";
+const $=s=>document.querySelector(s);
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200);};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ===== 기초 ===== */
+const G='甲乙丙丁戊己庚辛壬癸', GK='갑을병정무기경신임계';
+const Z='子丑寅卯辰巳午未申酉戌亥', ZK='자축인묘진사오미신유술해';
+const ANI=['쥐','소','호랑이','토끼','용','뱀','말','양','원숭이','닭','개','돼지'];
+const EL='木火土金水', ELK=['나무','불','흙','쇠','물'];
+const gEl=i=>Math.floor(i/2);                 // 천간 오행
+const zEl=[4,2,0,0,2,1,1,2,3,3,2,4];         // 지지 오행
+const zYin=[0,1,0,1,0,1,0,1,0,1,0,1];
+const TERM=[[1,6],[2,4],[3,6],[4,5],[5,6],[6,6],[7,7],[8,8],[9,8],[10,8],[11,7],[12,7]]; // 丑寅卯…子 월 시작(근사)
+function pillars(y,m,d,h){
+  // 년주: 입춘(2/4) 기준
+  let yy = (m<2||(m===2&&d<4)) ? y-1 : y;
+  const yi = ((yy-4)%60+60)%60;
+  // 월지: 절기 근사
+  let k=-1; for(let i=11;i>=0;i--){ const [tm,td]=TERM[i]; if(m>tm||(m===tm&&d>=td)){k=i;break;} } if(k<0) k=11; // 1월 초 = 子월(전년 12월 대설 이후)
+  const mz=(k+1)%12;                // TERM[0]=丑(1월)…
+  const mIdxFromYin=(mz-2+12)%12;   // 寅월=0
+  const ms=((yi%10)%5*2+2+mIdxFromYin)%10;
+  // 일주: 1900-01-01 = 甲戌(10)
+  const days=Math.round((Date.UTC(y,m-1,d)-Date.UTC(1900,0,1))/86400000);
+  const di=((10+days)%60+60)%60;
+  let hp=null;
+  if(h>=0){ const hz=Math.floor(((h+1)%24)/2); const hs=((di%10)%5*2+hz)%10; hp=[hs,hz]; }
+  return {y:[yi%10,yi%12],m:[ms,mz],d:[di%10,di%12],h:hp};
+}
+function tenGod(dayStem, s, isBranch){
+  const de=gEl(dayStem), dy=dayStem%2;
+  const te=isBranch? zEl[s] : gEl(s), ty=isBranch? zYin[s] : s%2;
+  const rel=(te-de+5)%5, same=dy===ty;
+  return [['비견','겁재'],['식신','상관'],['편재','정재'],['편관','정관'],['편인','정인']][rel][same?0:1];
+}
+
+/* ===== 풀이 데이터 ===== */
+const DAY = [
+ ['큰 나무','곧게 뻗어 오르는 큰 나무처럼 자존심과 추진력이 강해요. 한번 정한 방향은 쉽게 꺾지 않고, 남을 이끄는 자리에서 빛나요. 대신 굽히는 게 서툴러 손해를 볼 때가 있어요.'],
+ ['꽃과 덩굴','유연하고 적응력이 뛰어난 덩굴 같은 사람이에요. 부드러워 보이지만 끈질기고, 사람 사이를 잇는 감각이 좋아요. 주변 분위기에 마음이 쉽게 흔들리는 편이에요.'],
+ ['태양','어디서나 환하게 드러나는 태양형이에요. 솔직하고 열정적이며 숨기는 게 없어요. 사람을 모으는 힘이 크지만, 쉽게 달아오르고 쉽게 식는다는 말을 듣기도 해요.'],
+ ['촛불','은은하게 주변을 밝히는 촛불 같은 사람이에요. 섬세하고 따뜻하며 한 가지에 깊이 몰입해요. 겉으로는 차분해도 속에는 뜨거운 열정과 예민함이 있어요.'],
+ ['큰 산','묵직한 산처럼 믿음직하고 포용력이 커요. 쉽게 흔들리지 않아 사람들이 기대는 존재예요. 변화를 늦게 받아들이고 속마음을 잘 드러내지 않는 편이에요.'],
+ ['기름진 밭','무엇이든 길러 내는 밭처럼 실속 있고 배려심이 깊어요. 꼼꼼하게 챙기고 현실 감각이 좋아요. 걱정이 많아 생각이 꼬리를 무는 날이 있어요.'],
+ ['원석과 칼','단단한 쇳덩이처럼 결단력과 의리가 강해요. 옳고 그름이 분명하고 일을 시원하게 처리해요. 말이 직설적이라 오해를 사기도 해요.'],
+ ['보석','다듬어진 보석처럼 감각이 섬세하고 자기 기준이 높아요. 깔끔하고 세련된 것을 좋아하며 완성도에 집착해요. 자존심이 상하는 일에 오래 마음을 써요.'],
+ ['큰 바다','넓은 바다처럼 생각이 깊고 스케일이 커요. 지혜롭고 자유로우며 새로운 것을 빨리 흡수해요. 마음이 넓은 만큼 속을 알기 어렵다는 말을 들어요.'],
+ ['이슬비','조용히 스며드는 빗물처럼 직관이 뛰어나고 감수성이 풍부해요. 상대 마음을 잘 읽고 배려해요. 생각이 많아 결정을 미루는 버릇이 있어요.']
+];
+// 2027 세운(丁 천간) 십신별 풀이
+const YEAR = {
+ '비견':{s:72,t:'나를 닮은 사람들이 모이는 해',all:'경쟁자와 동료가 동시에 늘어나는 해예요. 혼자보다 함께할 때 일이 커지지만, 내 몫을 분명히 해 두지 않으면 공이 흩어질 수 있어요. 자립심이 강해지고 독립·창업을 고민하게 돼요.',money:'수입은 꾸준하지만 나가는 돈도 함께 늘어요. 동업·공동 투자는 계약서로 분명히 하세요. 친구에게 빌려주는 돈은 받기 어려울 수 있어요.',love:'친구 같은 편안한 인연이 들어와요. 커플은 서로 고집이 부딪히는 시기가 있으니 한 박자 양보가 관계를 지켜요.',work:'협업 프로젝트에서 존재감이 커져요. 비슷한 실력의 경쟁자가 자극이 되니 비교보다 차별화에 집중하세요.',health:'체력은 좋은 편이지만 무리하게 운동량을 늘리다 근육·관절을 다치기 쉬워요.',people:'동료·형제·친구와의 관계가 한 해의 운을 좌우해요. 내 편을 만드는 해예요.',tip:'함께하되 경계를 분명히. 돈과 역할은 처음부터 글로 정리하세요.'},
+ '겁재':{s:61,t:'과감한 도전과 지출이 함께 오는 해',all:'승부욕이 강해지고 크게 한 번 해 보고 싶은 마음이 드는 해예요. 과감한 결정이 기회가 되기도 하지만, 충동적인 지출과 투자는 손실로 이어지기 쉬워요.',money:'큰돈이 들어왔다 나갔다 해요. 고위험 투자, 보증, 충동구매는 특히 조심하세요. 지키는 재테크가 이기는 해예요.',love:'경쟁자가 생기거나 삼각관계 구도에 휘말릴 수 있어요. 솔직한 대화가 오해를 막아요.',work:'경쟁이 치열해지지만 그만큼 실력을 증명할 무대가 생겨요. 팀 안에서 공을 나누는 태도가 오히려 기회를 불러요.',health:'스트레스성 두통, 과로를 조심하세요. 술자리가 잦아질 수 있어요.',people:'가까운 사람과의 금전 문제가 관계를 흔들 수 있어요.',tip:'큰 결정은 하루 묵혀 두기. 지갑은 닫고 실력은 여는 해예요.'},
+ '식신':{s:88,t:'재능이 꽃피고 먹을 복이 따르는 해',all:'하고 싶은 일을 마음껏 표현하고 결과물을 만들어 내는 해예요. 취미가 수입이 되거나, 새로 배운 기술이 빛을 봐요. 마음이 여유롭고 즐거운 일이 많아요.',money:'내 손재주와 아이디어로 돈을 버는 흐름이 강해요. 부업·콘텐츠·판매처럼 직접 만드는 일에서 수입이 생겨요.',love:'편안하고 따뜻한 인연이 들어와요. 커플은 함께 맛있는 것을 먹고 여행하며 정이 깊어져요. 출산·새 식구 소식이 있을 수 있어요.',work:'기획·창작·교육 분야에서 성과가 좋아요. 아이디어를 꺼내 놓을수록 기회가 와요.',health:'잘 먹고 잘 자는 해지만 체중이 늘기 쉬워요. 소화기 관리를 하세요.',people:'베푸는 만큼 사람이 모여요. 후배나 아랫사람 덕을 봐요.',tip:'머릿속 아이디어를 올해 안에 하나는 꼭 세상에 내놓으세요.'},
+ '상관':{s:74,t:'틀을 깨고 내 목소리를 내는 해',all:'기존 방식에 답답함을 느끼고 변화를 원하게 되는 해예요. 말과 표현력이 날카로워져 인기를 얻기도 하지만, 윗사람·조직과 부딪힐 수 있어요.',money:'말과 재능으로 돈을 버는 운이에요. 영업·강의·방송·글쓰기에 유리해요. 계약 조건은 꼼꼼히 확인하세요.',love:'매력이 강해지는 해라 인연이 많아요. 다만 말 한마디로 다툼이 커질 수 있으니 감정이 올라올 때는 잠시 멈추세요.',work:'이직·전직 욕구가 커져요. 준비 없이 그만두기보다 다음 자리를 정해 두고 움직이세요.',health:'신경이 예민해지고 잠이 얕아질 수 있어요. 호흡기와 목 관리를 하세요.',people:'솔직함이 매력이지만 상사·어른 앞에서는 표현을 한 번 다듬으세요.',tip:'비판은 제안으로 바꿔 말하기. 그러면 상관의 재능이 그대로 기회가 돼요.'},
+ '편재':{s:85,t:'큰돈과 기회가 움직이는 해',all:'활동 범위가 넓어지고 돈이 크게 도는 해예요. 사업 확장, 투자, 새로운 거래처처럼 바깥에서 기회가 들어와요. 움직이는 만큼 벌어요.',money:'예상 밖 수입, 성과급, 사업 수익이 기대돼요. 들어온 만큼 크게 쓰기 쉬우니 일부는 꼭 묶어 두세요.',love:'사교 모임에서 인연이 생겨요. 남성은 이성운이 특히 강해요. 가벼운 만남보다 진지한 관계를 고르면 좋아요.',work:'영업·사업·무역처럼 밖으로 뛰는 일에서 성과가 커요. 출장과 이동이 많아져요.',health:'바쁜 만큼 끼니를 거르기 쉬워요. 과로와 음주를 조절하세요.',people:'새 인맥이 돈이 되는 해예요. 명함을 아끼지 마세요.',tip:'기회는 크게 잡고, 수익의 30%는 바로 따로 떼어 두세요.'},
+ '정재':{s:83,t:'성실함이 차곡차곡 쌓이는 해',all:'노력한 만큼 정확하게 돌아오는 안정의 해예요. 큰 한 방보다 꾸준한 수입과 저축으로 기반을 단단히 해요. 생활이 정돈되고 계획대로 흘러가요.',money:'월급·고정 수입이 늘고 저축 습관이 자리 잡아요. 집·자산 계획을 세우기 좋은 해예요.',love:'믿음직한 인연, 결혼을 생각하는 만남이 들어와요. 남성은 배우자운이 좋아요. 커플은 미래 계획을 함께 세우게 돼요.',work:'맡은 일을 꼼꼼히 해내 신뢰를 얻어요. 승진·연봉 협상에 유리해요.',health:'규칙적인 생활로 건강이 좋아져요. 오래 앉아 있는 습관만 조심하세요.',people:'가족과 가까운 사람에게 충실할수록 운이 좋아져요.',tip:'가계부와 적금, 올해 시작한 습관이 내년의 큰 자산이 돼요.'},
+ '편관':{s:66,t:'압박 속에서 단단해지는 해',all:'책임과 부담이 커지는 해예요. 갑작스러운 일, 까다로운 사람, 높은 목표가 몰려오지만 버텨 내면 권한과 명예가 따라와요. 위기 대처 능력이 시험받아요.',money:'지출이 갑자기 생길 수 있어요. 벌금·수리비·병원비 같은 예상 밖 비용에 대비해 비상금을 두세요.',love:'강렬한 끌림이 있는 인연이 들어와요. 여성은 이성운이 강하지만 상대를 천천히 알아 가세요.',work:'어려운 프로젝트를 맡거나 책임자가 될 수 있어요. 힘들어도 해내면 확실한 평판이 남아요.',health:'스트레스와 피로 누적을 조심하세요. 운전·운동 중 사고를 주의하세요.',people:'윗사람의 압박이 있지만 그 사람이 결국 나를 끌어 주는 사람일 수 있어요.',tip:'무리한 정면 돌파보다 원칙과 기록으로 나를 지키세요.'},
+ '정관':{s:86,t:'인정받고 자리가 올라가는 해',all:'명예와 신뢰가 쌓이는 해예요. 승진, 합격, 계약, 공식적인 자리처럼 사회적으로 인정받는 일이 생겨요. 바르게 행동할수록 운이 커져요.',money:'안정적인 수입이 늘고 공적인 경로(회사·기관)의 돈이 들어와요. 무리한 투기는 운을 깎아요.',love:'반듯한 인연, 소개로 만나는 인연이 좋아요. 여성은 결혼운이 강한 해예요.',work:'시험·자격증·승진에 유리해요. 조직 안에서 맡은 역할이 커져요.',health:'대체로 무난하지만 책임감 때문에 쉬지 못할 수 있어요. 어깨·목 긴장을 풀어 주세요.',people:'어른과 상사의 도움이 커요. 예의와 약속이 최고의 무기예요.',tip:'원칙을 지키는 것이 곧 기회예요. 공식 일정과 약속을 철저히.'},
+ '편인':{s:70,t:'남다른 영감과 공부가 깊어지는 해',all:'직관이 날카로워지고 남들이 보지 못하는 것을 보게 되는 해예요. 특수한 공부, 기술, 예술, 상담 같은 분야에 끌려요. 혼자만의 시간이 늘어요.',money:'돈보다 배움에 투자하는 해예요. 자격증·강의에 쓰는 돈은 나중에 돌아와요. 계획이 자주 바뀌어 지출이 새지 않게 하세요.',love:'생각이 많아 연애에 소극적일 수 있어요. 마음을 말로 표현하는 연습이 필요해요.',work:'전문성을 쌓기 좋은 해예요. 연구·기획·IT·디자인에서 독창적인 결과가 나와요.',health:'수면 리듬이 깨지기 쉬워요. 생각을 비우는 산책이 도움이 돼요.',people:'소수의 깊은 관계가 힘이 돼요. 멘토를 만날 수 있어요.',tip:'떠오른 아이디어는 바로 메모. 올해의 영감이 내년의 무기가 돼요.'},
+ '정인':{s:84,t:'도움과 문서운이 들어오는 해',all:'윗사람과 주변의 도움이 이어지는 든든한 해예요. 공부, 시험, 계약, 집 문서처럼 문서와 관련된 좋은 일이 생겨요. 마음이 안정되고 여유가 생겨요.',money:'큰 수익보다 자산 문서(계약·부동산·보험)에 좋은 해예요. 부모·어른의 지원이 있을 수 있어요.',love:'나를 아껴 주는 따뜻한 인연이 들어와요. 커플은 서로를 돌보며 관계가 깊어져요.',work:'시험·학업·자격 취득에 아주 유리해요. 배운 것이 바로 평가로 이어져요.',health:'몸과 마음이 편안해지는 해예요. 다만 활동량이 줄어 체중 관리가 필요해요.',people:'어머니·스승·선배의 조언이 길을 열어 줘요.',tip:'배우고 싶던 것을 시작하세요. 올해 따는 자격은 오래 갑니다.'}
+};
+const MONTHLY = {
+ '비견':'동료와 손잡으면 일이 풀리는 달. 돈 거래는 분명히.',
+ '겁재':'지출과 경쟁이 늘어나는 달. 충동구매 주의.',
+ '식신':'아이디어와 즐거움이 넘치는 달. 시작하기 좋아요.',
+ '상관':'말이 날카로워지는 달. 표현은 부드럽게.',
+ '편재':'돈이 크게 도는 달. 기회는 잡되 과욕은 금물.',
+ '정재':'꾸준함이 보상받는 달. 저축과 정리에 좋아요.',
+ '편관':'부담이 커지는 달. 무리한 일정은 줄이세요.',
+ '정관':'인정받는 달. 약속과 규칙을 지키면 좋은 평가.',
+ '편인':'혼자 생각이 깊어지는 달. 공부와 계획에 좋아요.',
+ '정인':'도움이 들어오는 달. 문서·계약에 유리해요.'
+};
+const MSCORE={'비견':3,'겁재':2,'식신':5,'상관':3,'편재':4,'정재':4,'편관':2,'정관':4,'편인':3,'정인':4};
+const LUCK = [ // 부족한 오행 → 행운 요소
+ {c:'초록·민트',n:'3, 8',d:'동쪽',f:'신맛 나는 과일, 푸른 채소',a:'숲 산책, 식물 키우기'},
+ {c:'빨강·코랄',n:'2, 7',d:'남쪽',f:'쓴맛 차, 붉은 과일',a:'햇볕 쬐기, 밝은 조명'},
+ {c:'노랑·베이지',n:'5, 10',d:'중앙',f:'단호박, 고구마, 잡곡',a:'정리 정돈, 등산'},
+ {c:'흰색·은색',n:'4, 9',d:'서쪽',f:'매운 음식, 배, 무',a:'금속 액세서리, 호흡 운동'},
+ {c:'검정·남색',n:'1, 6',d:'북쪽',f:'해조류, 검은콩',a:'물 자주 마시기, 수영'}
+];
+
+/* ===== 입력 UI ===== */
+(function(){const yy=$('#yy'),mm=$('#mm'),dd=$('#dd'),hh=$('#hh');
+ for(let y=2012;y>=1940;y--) yy.add(new Option(y+'년',y)); yy.value=1995;
+ for(let m=1;m<=12;m++) mm.add(new Option(m+'월',m));
+ for(let d=1;d<=31;d++) dd.add(new Option(d+'일',d));
+ const HN=['子 23:30~01:29','丑 01:30~03:29','寅 03:30~05:29','卯 05:30~07:29','辰 07:30~09:29','巳 09:30~11:29','午 11:30~13:29','未 13:30~15:29','申 15:30~17:29','酉 17:30~19:29','戌 19:30~21:29','亥 21:30~23:29'];
+ HN.forEach((t,i)=>hh.add(new Option(ZK[i]+'시 ('+t.split(' ')[1]+')',(i*2+24)%24)));
+ document.querySelectorAll('#sx button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#sx button').forEach(x=>x.classList.remove('on'));b.classList.add('on');});
+})();
+
+/* ===== 계산 ===== */
+let S=null;
+function compute(){
+  const y=+$('#yy').value,m=+$('#mm').value,d=+$('#dd').value,h=+$('#hh').value;
+  const dt=new Date(y,m-1,d); if(dt.getMonth()!==m-1){toast('날짜를 확인해 주세요');return null;}
+  const P=pillars(y,m,d,h);
+  const ds=P.d[0];
+  const cnt=[0,0,0,0,0];
+  [P.y,P.m,P.d,P.h].forEach(p=>{if(!p)return;cnt[gEl(p[0])]++;cnt[zEl[p[1]]]++;});
+  const tg=tenGod(ds,3,false);            // 丁
+  const tgB=tenGod(ds,7,true);            // 未
+  const Y=YEAR[tg];
+  // 점수: 세운 기본 + 오행 보완(2027 火·土가 부족한 오행이면 가산, 과다하면 감산)
+  const tot=cnt.reduce((a,b)=>a+b,0);
+  let sc=Y.s; [1,2].forEach(e=>{ const r=cnt[e]/tot; if(r===0) sc+=5; else if(r<.15) sc+=3; else if(r>.4) sc-=4; });
+  sc+= {'식신':2,'정재':2,'정관':2,'정인':2,'편재':1,'비견':1,'상관':0,'편인':0,'편관':-1,'겁재':-1}[tgB]||0;
+  sc=Math.max(52,Math.min(97,sc));
+  const weak=cnt.indexOf(Math.min(...cnt));
+  const months=[]; for(let i=0;i<12;i++){ const st=(8+i)%10, br=(2+i)%12; months.push({lab:(i===11?'2028년 1월':`${i+2}월`),gz:G[st]+Z[br],k:GK[st]+ZK[br],god:tenGod(ds,st,false)}); }
+  const zodiac=ANI[P.y[1]];
+  return {nm:$('#nm').value.trim(),y,m,d,h,P,ds,cnt,tg,tgB,Y,sc,weak,months,zodiac,sex:document.querySelector('#sx .on').dataset.v};
+}
+
+/* ===== 잠금 ===== */
+const LKEY='saju2027_license';
+const isUnlocked=()=>!!localStorage.getItem(LKEY);
+async function verifyKey(key){ key=key.trim(); if(!key) return false;
+  try{ const r=await fetch('https://api.gumroad.com/v2/licenses/verify',{method:'POST',body:new URLSearchParams({product_id:GUMROAD_PRODUCT_ID,license_key:key,increment_uses_count:'true'})}); const j=await r.json();
+    if(j.success&&!j.purchase.refunded&&!j.purchase.chargebacked&&(j.uses||0)<=30){localStorage.setItem(LKEY,key);return true;} }catch(e){} return false; }
+
+/* ===== 렌더 ===== */
+function pcell(lab,p){ if(!p) return `<div class="p"><div class="h">${lab}</div><div class="c" style="color:var(--sub)">?</div><div class="c" style="color:var(--sub)">?</div><div class="k">모름</div></div>`;
+  return `<div class="p"><div class="h">${lab}</div><div class="c el-${EL[gEl(p[0])]}">${G[p[0]]}</div><div class="c el-${EL[zEl[p[1]]]}">${Z[p[1]]}</div><div class="k">${GK[p[0]]}${ZK[p[1]]}</div></div>`; }
+const stars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+function render(){
+  const s=S, D=DAY[s.ds], Y=s.Y, L=LUCK[s.weak]; const tot=s.cnt.reduce((a,b)=>a+b,0);
+  const who=s.nm? esc(s.nm)+'님' : '당신';
+  let h=`<div class="row" style="display:flex;justify-content:space-between"><button class="btn ghost small" id="back">← 다시 입력</button></div>`;
+  h+=`<div class="card"><h2>📜 ${who}의 사주 여덟 글자</h2><div class="pillars">${pcell('시주',s.P.h)}${pcell('일주',s.P.d)}${pcell('월주',s.P.m)}${pcell('년주',s.P.y)}</div>
+   <p class="sub" style="margin-top:8px">${s.zodiac}띠 · 일간 <b>${G[s.ds]}(${GK[s.ds]})</b> = 나를 나타내는 글자</p></div>`;
+  h+=`<div class="card"><h2>🌳 오행 분포</h2><div class="bars">${s.cnt.map((c,i)=>`<div class="b"><span class="el-${EL[i]}" style="width:64px"><b>${EL[i]}</b> ${ELK[i]}</span><div class="t"><i style="width:${c/tot*100}%;background:${['#2e8b57','#d1352b','#b8862b','#8a8f98','#2b5fb3'][i]}"></i></div><span style="width:24px;text-align:right">${c}</span></div>`).join('')}</div>
+   <p class="sub">${s.cnt.filter(c=>c===0).length? `<b>${s.cnt.map((c,i)=>c===0?ELK[i]:null).filter(Boolean).join('·')}</b> 기운이 없어요. 행운 요소로 채우면 좋아요.` : `가장 약한 기운은 <b>${ELK[s.weak]}(${EL[s.weak]})</b>이에요.`}</p></div>`;
+  h+=`<div class="card"><h2>🧭 타고난 성향 · ${D[0]}</h2><p>${D[1]}</p></div>`;
+  h+=`<div class="card" style="text-align:center"><div class="sub">2027 정미년 ${who}의 운세 점수</div><div class="score">${s.sc}점</div><h2 style="margin-top:8px">${Y.t}</h2><p style="text-align:left">${Y.all}</p>
+   <p class="sub" style="text-align:left">2027년의 천간 丁은 ${who}에게 <b>${s.tg}</b>, 지지 未는 <b>${s.tgB}</b>의 기운이에요.</p></div>`;
+  h+=`<div class="card"><h2>🎨 2027 행운 요소</h2><div class="chips"><span>색: ${L.c}</span><span>숫자: ${L.n}</span><span>방향: ${L.d}</span></div></div>`;
+  h+=`<div class="card" style="text-align:center"><h2>📸 공유 카드</h2><canvas id="cv" width="1080" height="1350"></canvas>
+   <div style="display:flex;gap:8px;justify-content:center;margin-top:10px"><button class="btn small" id="save">이미지 저장</button><button class="btn ghost small" id="share">친구에게 공유</button></div>
+   <p class="sub">카드에는 생년월일이 표시되지 않아요.</p></div>`;
+  h+=`<div class="card ${isUnlocked()?'':'lock'}" id="detail"><h2>🔮 2027 상세 풀이</h2>${isUnlocked()?detailHTML():lockedHTML()}</div>`;
+  h+=`<a class="card cross" href="${TALK_URL}"><div style="font-size:34px">💬</div><div><b>그 사람과 우리 사이 온도는?</b><div class="sub">카톡 대화로 선톡 비율·답장 속도·관계 유형 재기 (무료)</div></div></a>`;
+  $('#res').innerHTML=h;
+  $('#back').onclick=()=>{$('#res').classList.add('hide');$('#form').classList.remove('hide');window.scrollTo(0,0);};
+  $('#save').onclick=()=>{const a=document.createElement('a');a.download='2027운세.png';a.href=$('#cv').toDataURL('image/png');a.click();};
+  $('#share').onclick=async()=>{const url=location.origin+location.pathname;const text=`내 2027년 운세 ${s.sc}점 · ${Y.t}\n너도 봐 👉`;try{const blob=await new Promise(r=>$('#cv').toBlob(r));const f=new File([blob],'2027.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],text:text+' '+url});else if(navigator.share)await navigator.share({text,url});else{await navigator.clipboard.writeText(text+' '+url);toast('링크를 복사했어요');}}catch(e){}};
+  const ub=$('#unlockBtn'); if(ub) ub.onclick=async()=>{ub.disabled=true;ub.textContent='확인 중…';if(await verifyKey($('#key').value)){toast('상세 풀이가 열렸어요 🎉');render();$('#detail').scrollIntoView({behavior:'smooth'});}else{ub.disabled=false;ub.textContent='잠금 해제';toast('키를 확인하지 못했어요');}};
+  drawCard();
+}
+function lockedHTML(){ return `<div class="blur"><h3>💰 재물운</h3><p>올해는 수입의 흐름이 바뀌는 해예요. 상반기에는 ●●●●●●●●, 하반기에는 ●●●●●●●●●●●●.</p><h3>💘 연애운</h3><p>●●●●●●●●●●●●●●●●●●●●●●●●●●●●●</p><div class="months">${Array.from({length:6},(_,i)=>`<div><b>${i+2}월</b><span class="stars">★★★☆☆</span><br>●●●●●●●●●●●●</div>`).join('')}</div></div>
+ <div class="over"><div style="font-size:30px">🔒</div><b style="font-size:18px">상세 풀이 열기 · ${PRICE_TEXT}</b>
+ <p class="sub">재물 · 연애 · 일·학업 · 건강 · 대인관계 영역별 풀이<br>2027년 월별 운세 12개월 (기회의 달·조심할 달)<br>부족한 오행을 채우는 생활 처방, 한 해 실천 조언</p>
+ <a class="btn" href="${GUMROAD_URL}" target="_blank" rel="noopener">키 받으러 가기</a>
+ <p class="sub" style="margin-top:12px">결제 후 받은 라이선스 키를 넣어 주세요. 가족·친구 사주도 이 기기에서 계속 볼 수 있어요.</p>
+ <div style="width:100%;max-width:380px"><input id="key" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" autocomplete="off"><button class="btn small" id="unlockBtn" style="width:100%;margin-top:8px">잠금 해제</button></div></div>`; }
+function detailHTML(){
+  const s=S,Y=s.Y,L=LUCK[s.weak];
+  const ms=s.months.map(m=>({...m,v:MSCORE[m.god]}));
+  const best=[...ms].sort((a,b)=>b.v-a.v).slice(0,2), worst=[...ms].sort((a,b)=>a.v-b.v).slice(0,2);
+  let h='';
+  h+=`<h3>💰 재물운</h3><p>${Y.money}</p><h3>💘 연애·결혼운</h3><p>${Y.love}</p><h3>💼 일·학업운</h3><p>${Y.work}</p><h3>🩺 건강운</h3><p>${Y.health}</p><h3>🤝 대인관계</h3><p>${Y.people}</p>`;
+  h+=`<h3>🌱 지지 未(${s.tgB})의 숨은 기운</h3><p>한 해 바탕에 깔린 기운은 <b>${s.tgB}</b> 기운이에요. ${MONTHLY[s.tgB]} 이 흐름이 특히 여름(6~8월)에 강하게 드러나요.</p>`;
+  h+=`<h3>📅 2027 월별 운세</h3><div class="months">${ms.map(m=>`<div><b>${m.lab} · ${m.k}(${m.gz})</b><span class="stars">${stars(m.v)}</span> <span class="sub">${m.god}</span><br>${MONTHLY[m.god]}</div>`).join('')}</div>`;
+  h+=`<p style="margin-top:12px">✨ <b>기회의 달:</b> ${best.map(m=>m.lab).join(', ')} &nbsp; ⚠️ <b>조심할 달:</b> ${worst.map(m=>m.lab).join(', ')}</p><p class="sub">월은 절기 기준이라 매달 4~8일쯤 바뀌어요.</p>`;
+  h+=`<h3>🧪 부족한 기운 채우기 (${ELK[s.weak]})</h3><p>음식: ${L.f}<br>생활: ${L.a}<br>색·방향: ${L.c} / ${L.d}</p>`;
+  h+=`<h3>🗝️ 2027 한 줄 조언</h3><p><b>${Y.tip}</b></p>`;
+  return h;
+}
+function drawCard(){
+  const s=S,c=$('#cv'),x=c.getContext('2d'),W=1080,H=1350,F='"Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+  const g=x.createLinearGradient(0,0,0,H); g.addColorStop(0,'#8e1b14'); g.addColorStop(1,'#c9472d'); x.fillStyle=g; x.fillRect(0,0,W,H);
+  x.fillStyle='rgba(255,215,140,.12)'; x.beginPath(); x.arc(W/2,330,300,0,7); x.fill();
+  x.fillStyle='#ffe2a8'; x.textAlign='center'; x.font=`700 42px ${F}`; x.fillText('2027 丁未年 신년운세',W/2,130);
+  x.fillStyle='#fff'; x.font=`800 64px ${F}`; x.fillText(s.nm? s.nm+'님의 한 해':'나의 2027년',W/2,230);
+  x.font=`800 230px ${F}`; x.fillText(s.sc+'점',W/2,480);
+  x.font=`800 54px ${F}`; x.fillText(fit(x,s.Y.t,960),W/2,590);
+  x.fillStyle='rgba(255,255,255,.95)'; rr(x,80,660,920,520,44); x.fill();
+  const rows=[['🧭 타고난 기운',DAY[s.ds][0]+' ('+G[s.ds]+')'],['🐾 띠',s.zodiac+'띠'],['🎨 행운의 색',LUCK[s.weak].c],['🔢 행운의 숫자',LUCK[s.weak].n]];
+  rows.forEach((r,i)=>{const y=770+i*115;x.textAlign='left';x.fillStyle='#7d6e62';x.font=`700 40px ${F}`;x.fillText(r[0],140,y);x.textAlign='right';x.fillStyle='#2b211b';x.font=`800 44px ${F}`;x.fillText(fit(x,r[1],520),940,y);});
+  x.textAlign='center'; x.fillStyle='#ffe2a8'; x.font=`700 34px ${F}`; x.fillText('내 운세 점수 보기 · ediiekim86-rgb.github.io/saju',W/2,1265);
+}
+function fit(x,s,w){s=String(s);while(x.measureText(s).width>w&&s.length>4)s=s.slice(0,-2)+'…';return s;}
+function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath();}
+$('#go').onclick=()=>{const r=compute(); if(!r) return; S=r; $('#form').classList.add('hide'); $('#res').classList.remove('hide'); render(); window.scrollTo(0,0);};
+const qp=new URLSearchParams(location.search); if(qp.has('demo')){ $('#nm').value='지우'; $('#yy').value=1996; $('#mm').value=5; $('#dd').value=17; $('#hh').value=14; $('#go').click(); }
+</script>
+</body>
+</html>
