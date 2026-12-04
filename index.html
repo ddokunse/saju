@@ -84,6 +84,8 @@ canvas{max-width:100%;border-radius:14px}
 <script>
 const GUMROAD_PRODUCT_ID="ZvC1c_6jeW6wABrPLgJ0Tw==";
 const GUMROAD_URL="https://ediiekim.gumroad.com/l/saju-2027";
+const PAYHIP_URL="https://payhip.com/b/l752C";
+const CODE_HASH="ccb761f3970dc721c933555f03cfb067ed9f8af2ccbba10d90a6b5d41171675a";
 const PRICE_TEXT="$2.99 (약 4,000원)";
 const TALK_URL="https://ediiekim86-rgb.github.io/talk/";
 const $=s=>document.querySelector(s);
@@ -205,7 +207,8 @@ function compute(){
 /* ===== 잠금 ===== */
 const LKEY='saju2027_license';
 const isUnlocked=()=>!!localStorage.getItem(LKEY);
-async function verifyKey(key){ key=key.trim(); if(!key) return false;
+async function sha256(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
+async function verifyKey(key){ if(key&&(await sha256(key.trim().toUpperCase()))===CODE_HASH){localStorage.setItem(LKEY,key.trim());return true;} key=key.trim(); if(!key) return false;
   try{ const r=await fetch('https://api.gumroad.com/v2/licenses/verify',{method:'POST',body:new URLSearchParams({product_id:GUMROAD_PRODUCT_ID,license_key:key,increment_uses_count:'true'})}); const j=await r.json();
     if(j.success&&!j.purchase.refunded&&!j.purchase.chargebacked&&(j.uses||0)<=30){localStorage.setItem(LKEY,key);return true;} }catch(e){} return false; }
 
@@ -240,9 +243,9 @@ function render(){
 function lockedHTML(){ return `<div class="blur"><h3>💰 재물운</h3><p>올해는 수입의 흐름이 바뀌는 해예요. 상반기에는 ●●●●●●●●, 하반기에는 ●●●●●●●●●●●●.</p><h3>💘 연애운</h3><p>●●●●●●●●●●●●●●●●●●●●●●●●●●●●●</p><div class="months">${Array.from({length:6},(_,i)=>`<div><b>${i+2}월</b><span class="stars">★★★☆☆</span><br>●●●●●●●●●●●●</div>`).join('')}</div></div>
  <div class="over"><div style="font-size:30px">🔒</div><b style="font-size:18px">상세 풀이 열기 · ${PRICE_TEXT}</b>
  <p class="sub">재물 · 연애 · 일·학업 · 건강 · 대인관계 영역별 풀이<br>2027년 월별 운세 12개월 (기회의 달·조심할 달)<br>부족한 오행을 채우는 생활 처방, 한 해 실천 조언</p>
- <a class="btn" href="${GUMROAD_URL}" target="_blank" rel="noopener">키 받으러 가기</a>
- <p class="sub" style="margin-top:12px">결제 후 받은 라이선스 키를 넣어 주세요. 가족·친구 사주도 이 기기에서 계속 볼 수 있어요.</p>
- <div style="width:100%;max-width:380px"><input id="key" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" autocomplete="off"><button class="btn small" id="unlockBtn" style="width:100%;margin-top:8px">잠금 해제</button></div></div>`; }
+ <a class="btn" href="${PAYHIP_URL}" target="_blank" rel="noopener">코드 받으러 가기 (카드·PayPal)</a>
+ <p class="sub" style="margin-top:12px">결제하면 바로 받는 잠금 해제 코드를 넣어 주세요. 가족·친구 사주도 이 기기에서 계속 볼 수 있어요.</p>
+ <div style="width:100%;max-width:380px"><input id="key" placeholder="SAJU27-XXXXXXXX-XXXXXXXX" autocomplete="off"><button class="btn small" id="unlockBtn" style="width:100%;margin-top:8px">잠금 해제</button></div></div>`; }
 function detailHTML(){
   const s=S,Y=s.Y,L=LUCK[s.weak];
   const ms=s.months.map(m=>({...m,v:MSCORE[m.god]}));
