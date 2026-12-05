@@ -7,7 +7,7 @@
 <meta name="description" content="생년월일시로 사주팔자와 오행을 뽑고, 2027년 정미년(붉은 양의 해) 운세 점수와 총운을 무료로 보여 드려요. 입력한 정보는 저장되지 않고 브라우저 안에서만 계산됩니다.">
 <meta property="og:title" content="2027 정미년 신년운세 · 내 운세 점수는?">
 <meta property="og:description" content="생년월일만 넣으면 사주 여덟 글자, 오행, 2027년 운세 점수와 행운의 색. 정보는 저장되지 않아요.">
-<meta property="og:image" content="https://ediiekim86-rgb.github.io/saju/og.png">
+<meta property="og:image" content="https://ddokunse.github.io/saju/og.png">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#b3261e">
 <style>
@@ -87,7 +87,7 @@ const GUMROAD_URL="https://ediiekim.gumroad.com/l/saju-2027";
 const PAYHIP_URL="https://payhip.com/b/l752C";
 const CODE_HASH="ccb761f3970dc721c933555f03cfb067ed9f8af2ccbba10d90a6b5d41171675a";
 const PRICE_TEXT="$2.99 (약 4,000원)";
-const TALK_URL="https://ediiekim86-rgb.github.io/talk/";
+const TALK_URL="https://ddokunse.github.io/talk/";
 const $=s=>document.querySelector(s);
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200);};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -270,7 +270,7 @@ function drawCard(){
   x.fillStyle='rgba(255,255,255,.95)'; rr(x,80,660,920,520,44); x.fill();
   const rows=[['🧭 타고난 기운',DAY[s.ds][0]+' ('+G[s.ds]+')'],['🐾 띠',s.zodiac+'띠'],['🎨 행운의 색',LUCK[s.weak].c],['🔢 행운의 숫자',LUCK[s.weak].n]];
   rows.forEach((r,i)=>{const y=770+i*115;x.textAlign='left';x.fillStyle='#7d6e62';x.font=`700 40px ${F}`;x.fillText(r[0],140,y);x.textAlign='right';x.fillStyle='#2b211b';x.font=`800 44px ${F}`;x.fillText(fit(x,r[1],520),940,y);});
-  x.textAlign='center'; x.fillStyle='#ffe2a8'; x.font=`700 34px ${F}`; x.fillText('내 운세 점수 보기 · ediiekim86-rgb.github.io/saju',W/2,1265);
+  x.textAlign='center'; x.fillStyle='#ffe2a8'; x.font=`700 34px ${F}`; x.fillText('내 운세 점수 보기 · ddokunse.github.io/saju',W/2,1265);
 }
 function fit(x,s,w){s=String(s);while(x.measureText(s).width>w&&s.length>4)s=s.slice(0,-2)+'…';return s;}
 function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath();}
