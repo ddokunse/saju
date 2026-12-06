@@ -277,5 +277,7 @@ function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);
 $('#go').onclick=()=>{const r=compute(); if(!r) return; S=r; $('#form').classList.add('hide'); $('#res').classList.remove('hide'); render(); window.scrollTo(0,0);};
 const qp=new URLSearchParams(location.search); if(qp.has('demo')){ $('#nm').value='지우'; $('#yy').value=1996; $('#mm').value=5; $('#dd').value=17; $('#hh').value=14; $('#go').click(); }
 </script>
+<div id="ad-slot" style="display:none;max-width:720px;margin:24px auto;text-align:center"></div>
+<script src="ads.js" defer></script>
 </body>
 </html>
